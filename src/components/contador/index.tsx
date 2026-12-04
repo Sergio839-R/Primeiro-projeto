@@ -1,22 +1,12 @@
-import { useState } from "react";
-
-function Contador() {
-  const [contador, setContador] = useState(0);
-
-  function AumentarContador() {
-    setContador(contador + 1);
-  }
-
+interface contadorProps {
+  contador: number;
+  setContador: () => void;
+}
+function Contador({ contador, setContador }: contadorProps) {
   return (
     <div>
       <h2>{contador}</h2>
-      <button
-        onClick={() => {
-          setContador(contador + 1);
-        }}
-      >
-        Aumentar contador
-      </button>
+      <button onClick={setContador}>Aumentar contador</button>
     </div>
   );
 }
