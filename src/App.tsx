@@ -3,6 +3,7 @@ import { useState } from "react";
 import Header from "./components/header/";
 import NameUser from "./components/name-user";
 import Contador from "./components/contador";
+import ProdutoComponet from "./components/produto";
 
 function App() {
   const [contadorPai, setContadorPai] = useState(0);
@@ -35,21 +36,8 @@ function App() {
 
       <h1>Produtos</h1>
 
-      <div>
-        <h3>{produto1.nomeProduto}</h3>
-        <p>Preço: R$ {produto1.precoProduto}</p>
-        <p>{produto1.emEstoque ? "Em estoque!" : "Sem estoque!"}</p>
-
-        <button>Add ao carrinho</button>
-      </div>
-
-      <div>
-        <h3>{produto2.nomeProduto}</h3>
-        <p>{produto2.precoProduto}</p>
-        <p>{produto2.emEstoque ? "Em estoque!" : "Sem Estoque!"}</p>
-
-        <button>Add ao carrinho</button>
-      </div>
+      <ProdutoComponet produto={produto1} />
+      <ProdutoComponet produto={produto2} />
     </>
   );
 }
